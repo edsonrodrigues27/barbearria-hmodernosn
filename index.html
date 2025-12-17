@@ -1,111 +1,220 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barbearia do Davi</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbearia Homem Moderno SN</title>
+
+  <!-- SEO -->
+  <meta name="description"
+    content="Barbearia Homem Moderno SN - Corte masculino, barba, hidratação e agendamento online em Jaboatão dos Guararapes.">
+  <meta name="keywords" content="barbearia, corte masculino, barba, agendamento, Jaboatão dos Guararapes">
+  <meta name="author" content="Barbearia Homem Moderno SN">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Ícones (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-  <script src="barbearia site/javascript/script.js"></script>
 
 <body>
-    <header class="hero">
-        <div class="hero-content">
-            <img src="imagens/logo-barbearia.png" alt="Banner">
-        </div>
-    </header>
-</body>
 
-   <script src="js/agendamento.js"></script>
+  <!-- HERO / BANNER -->
+<header class="hero" role="banner">
+  <div class="hero-content">
+    <img
+      src="imagens/logo-moderno.png"
+      alt="Logo Barbearia Homem Moderno SN"
+      class="hero-logo"
+    >
 
-    <nav class="navbar">
-        <ul>
-             <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#servicos">Serviços</a></li>
-            <li><a href="#contato">Contato</a></li> 
-        </ul>
-    </nav>
-     
-    <section id="sobre">
-        <h2>Sobre Nós</h2>
-        <p>Há mais de 15 Anos cuidando de pessoas com estilo</p>
-    </section>
-<section id="servicos">
-  <h2>Serviços</h2>
-
-  <div class="servicos-container">
-    <div class="servico">
-      <img src="imagens/corte.png" alt="Corte">
-      <h3><strong>Corte Masculino</strong></h3>
-    </div>
-
-    <div class="servico">
-      <img src="imagens/barba.png" alt="Barba">
-      <h3>Barba</h3>
-    </div>
-
-    <div class="servico">
-      <img src="imagens/hidratacao.png" alt="Hidratação">
-      <h3>Hidratação</h3>
-    </div>
-  </div>
-</section>
-
-<section id="agendamento">
-  <h2>Agende seu horário</h2>
-  <form id="form-agendamento">
-    <label for="nome">Nome:</label>
-    <input type="text" id="nome" name="nome" required>
-
-    <label for="servico">Serviço:</label>
-    <select id="servico" name="servico" required>
-      <option value="">Selecione</option>
-      <option value="Corte Masculino">Corte Masculino</option>
-      <option value="Barba">Barba</option>
-      <option value="Hidratação">Hidratação</option>
-    </select>
-
-    <label for="data">Data:</label>
-    <input type="date" id="data" name="data" required>
-
-    <label for="hora">Hora:</label>
-    <input type="time" id="hora" name="hora" required>
-
-    <button type="submit">Agendar pelo WhatsApp</button>
-
-    <!-- Mensagem de confirmação -->
-    <p id="confirmacao" style="display:none; color:green; margin-top: 10px;">
-      ✅ Redirecionando para o WhatsApp...
+    <p class="hero-slogan">
+      Estilo, tradição e elegância
     </p>
-  </form>
-</section>
 
-   
-    <section id="contato">
-        
-        <h2>Contato</h2>
-        <p>📞 (81) 9 9829-5400</p>
-        <p>📍R. Arão Lins de Andrade, 560 - PrazeresJaboatão dos Guararapes - PE, 54400-200 </p>
-        <p>🕒 Seg a Sáb: 8h - 20h, Dom:8h - 12h.</p><br>
-         <div class="mapa">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.
-                391642663416!2d-34.9242273!3d-8.1632385!2m3!1f0!2f0!3f0!3m2!1i1024!2i768
-                !4f13.1!3m3!1m2!1s0x7aae1c0a3c3d449%3A0xd4d54524529dc055!2sR.%20Ar%C3%A3o%
-                20Lins%20de%20Andrade%2C%20560%20-%20Prazeres%2C%20Jaboat%C3%A3o%20dos%20
-                Guararapes%20-%20PE%2C%2054400-200!5e0!3m2!1spt-BR!2sbr!4v1748306521765!5m2!1spt-BR!2sbr"
-                 width="200" height="150" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>  
+    <a href="#agendamento" class="hero-cta">
+      Agendar Horário
+    </a>
+  </div>
+</header>
+
+  <!-- NAVEGAÇÃO -->
+  <nav class="navbar" role="navigation" aria-label="Menu principal">
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#agendamento">Agendamento</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><a href="#" id="btnAdmin" style="opacity:0.4;">Local do Adm</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="conteudo-principal">
+
+    <!-- LOGIN ADMIN -->
+    <section id="loginAdmin" hidden aria-labelledby="titulo-login" class="admin-container">
+      <h2 id="titulo-login">Acesso Restrito</h2>
+      <input type="password" id="senhaLogin" class="admin-input" placeholder="Digite a senha">
+      <button id="btnEntrar" class="admin-btn">Entrar</button>
     </section>
 
-    <footer>
-        <p>&copy; 2025 Davi Barber Shopping. Todos os direitos reservados.</p>
-    </footer>
+    <!-- PAINEL ADMIN -->
+    <section id="painelAdmin" hidden aria-labelledby="titulo-painel">
 
-        <!-- Botão do WhatsApp -->
-    <a href="https://wa.me/8198295400" class="whatsapp" target="_blank" title="Fale conosco no WhatsApp">
-        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
-    </a>
+      <h2 id="titulo-painel" class="painel-title">Painel Administrativo</h2>
 
-    
+      <div class="painel-controles">
+
+        <article class="painel-card">
+          <h3>Agendamentos do dia</h3>
+          <input type="date" id="dataPainel" class="admin-input">
+          <button id="btnBuscar">Buscar agendamentos</button>
+        </article>
+
+        <article class="painel-card">
+          <h3>Limpeza de dados</h3>
+          <button id="btnLimparDia">Limpar agendamentos do dia</button>
+          <button id="btnLimparTudo">Limpar todos agendamentos</button>
+        </article>
+
+        <article class="painel-card">
+          <h3>Alterar senha</h3>
+          <input type="password" id="novaSenha" class="admin-input" placeholder="Nova senha">
+          <button id="btnAlterarSenha">Alterar senha</button>
+          <span id="btnAlterarSenhaDin" hidden></span>
+        </article>
+
+      </div>
+
+      <section id="listaAgendamentos" aria-live="polite"></section>
+      <section id="resultadoBusca"></section>
+
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" aria-labelledby="titulo-sobre">
+      <div class="section-content">
+        <h2 id="titulo-sobre">Sobre Nós</h2>
+        <p>Há mais de 15 anos cuidando de pessoas com estilo, tradição e profissionalismo.</p>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" aria-labelledby="titulo-servicos">
+      <div class="section-content">
+        <h2 id="titulo-servicos">Serviços</h2>
+
+        <div class="servicos-container">
+
+          <article class="servico">
+            <img src="imagens/corte.png" alt="Corte masculino">
+            <h3>Corte Masculino</h3>
+            <p>Estilo moderno ou clássico, do seu jeito.</p>
+          </article>
+
+          <article class="servico">
+            <img src="imagens/barba.png" alt="Serviço de barba">
+            <h3>Barba</h3>
+            <p>Acabamento preciso e alinhado.</p>
+          </article>
+
+          <article class="servico">
+            <img src="imagens/hidratacao.png" alt="Hidratação capilar">
+            <h3>Hidratação</h3>
+            <p>Tratamento para força e brilho.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDAMENTO -->
+    <section id="agendamento" aria-labelledby="titulo-agendamento">
+      <div class="section-content">
+        <h2 id="titulo-agendamento">Agende seu horário</h2>
+
+        <form id="form-agendamento">
+
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" required>
+
+          <label for="servico">Serviço</label>
+          <select id="servico" required>
+            <option value="">Selecione</option>
+            <option>Corte Cabelo</option>
+            <option>Corte Cabelo e Barba</option>
+            <option>Barba</option>
+            <option>Hidratação</option>
+          </select>
+
+          <label for="barbeiro">Barbeiro</label>
+          <select id="barbeiro" required>
+            <option value="">Selecione</option>
+            <option>Eduardo</option>
+            <option>Marcos</option>
+          </select>
+
+          <label for="data">Data</label>
+          <input type="date" id="data" required>
+
+          <label for="hora">Hora</label>
+          <select id="hora" required disabled>
+            <option>Selecione o barbeiro e a data</option>
+          </select>
+
+          <button type="submit">Agendar pelo WhatsApp</button>
+          <p id="confirmacao" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" aria-labelledby="titulo-contato">
+      <div class="section-content">
+        <h2 id="titulo-contato">Contato</h2>
+
+        <address>
+          <p>📞 (81) 9 8758-9953</p>
+          <p>📍 R. Arão Lins de Andrade, 560 - Prazeres, Jaboatão dos Guararapes - PE</p>
+          <p>🕒 Seg a Sáb: 8h - 20h | Dom: 8h - 12h</p>
+        </address>
+      </div>
+      <div class="mapa">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.391642663416!2d-34.9242273!3d-8.1632385!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7aae1c0a3c3d449%3A0xd4d54524529dc055!2sR.%20Ar%C3%A3o%20Lins%20de%20Andrade%2C%20560%20-%20Prazeres%2C%20Jaboat%C3%A3o%20dos%20Guararapes%20-%20PE%2C%2054400-200!5e0!3m2!1spt-BR!2sbr!4v1765933520888!5m2!1spt-BR!2sbr"
+          width="600" height="450" style="border:0;" allowfullscreen loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="footer">
+
+    <p class="footer-copy">
+      © 2025 Barbearia Homem Moderno SN — Todos os direitos reservados
+    </p>
+
+    <div class="footer-social">
+      <span class="social-text">Siga no Instagram</span>
+
+      <a href="https://www.instagram.com/edinho_rodrigues27" target="_blank" aria-label="Instagram" class="instagram-icon">
+        <i class="fab fa-instagram"></i>
+      </a>
+    </div>
+
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="javascript/script.js"></script>
+  <script src="js/agendamento.js"></script>
+
 </body>
+
 </html>
