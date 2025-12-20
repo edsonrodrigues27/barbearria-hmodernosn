@@ -128,13 +128,24 @@ body {
 ================================================== */
 .navbar {
     background-color: #102b55;
-    padding: 16px 0;
-    text-align: center;
-    position: relative;
-    z-index: 10;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
     box-shadow: var(--shadow-soft);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
-.navbar ul { list-style: none; display: inline-flex; gap: 22px; align-items: center; }
+.nav-logo {
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent);
+    font-size: 1.05rem;
+    text-transform: uppercase;
+}
+
 .navbar ul li a {
     color: #fff;
     text-decoration: none;
@@ -178,6 +189,42 @@ p { font-size:1rem; line-height:1.8; color:var(--text-muted); }
 
 section > h2 { text-align:center; position:relative; }
 section > h2::after { content:""; display:block; width:60px; height:3px; background-color:var(--accent); margin:14px auto 0; border-radius:2px; }
+
+/* ==============================
+   SOBRE
+============================== */
+.sobre-container {
+    display: flex;
+    justify-content: center;
+}
+
+.sobre-texto {
+    max-width: 720px;
+    text-align: center;
+}
+
+.sobre-texto p {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.sobre-destaques {
+    list-style: none;
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.sobre-destaques li {
+    background: rgba(255,255,255,0.05);
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
 
 /* ==================================================
    SERVIÇOS
@@ -323,3 +370,195 @@ footer::before { content:""; display:block; width:80px; height:3px; background-c
     h1{font-size:2rem;} h2{font-size:1.6rem;} section{padding:50px 15px;}
     .servico{width:100%; max-width:340px;} .whatsapp img{width:48px;height:48px;}
 }
+#btnFecharPainel {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    font-size: 26px;
+    color: var(--accent, #ffffff);
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, color 0.2s;
+}
+
+#btnFecharPainel:hover {
+    transform: scale(1.2);
+    color: #ff4a4f;
+}
+
+#painelAdmin {
+    position: relative;
+}
+.status-dia {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.status-lotado {
+  color: #ff4a4f;
+}
+
+.status-disponivel {
+  color: #25d366;
+}
+
+input[type="date"].dia-lotado {
+  border-color: #ff4a4f;
+  box-shadow: 0 0 0 2px rgba(255, 74, 79, 0.25);
+}
+
+input[type="date"].dia-disponivel {
+  border-color: #25d366;
+  box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.25);}
+  
+  /* botão hamburguer */
+.hamburger {
+    display: flex; /* sempre visível */
+    flex-direction: column;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.hamburger span {
+    width: 26px;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform 0.35s ease, opacity 0.25s ease;
+    transform-origin: center;
+}
+/* menu aberto */
+.menu-principal.active {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* centraliza os itens da lista */
+.menu-principal {
+    list-style: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #102b55;
+    flex-direction: column;
+    gap: 0;
+
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+
+    transition: transform 0.4s ease, opacity 0.3s ease;
+
+    text-align: center; /* centraliza o conteúdo */
+}
+
+.menu-principal li {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* links mais compactos e equilibrados */
+.menu-principal a {
+    padding: 8px 12px;
+    display: inline-block;   /* antes era block, agora inline-block para centralizar */
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.3s, background 0.3s;
+}
+
+/* efeito hover mais discreto */
+.menu-principal a:hover {
+    color: var(--accent);
+    background: rgba(255,255,255,0.05);
+}
+
+/* animação hambúrguer → X */
+.hamburger.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ==================================================
+   ANIMAÇÕES AO ROLAR (REVEAL)
+================================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal.active .reveal-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ===============================
+   ANIMAÇÕES AO ROLAR (SERVIÇOS)
+================================ */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active .reveal-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* cards em sequência */
+.reveal-card {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+    transition: all 0.7s ease;
+}
+
+.reveal.active .reveal-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* atraso progressivo */
+.reveal.active .reveal-card:nth-child(1) { transition-delay: 0.15s; }
+.reveal.active .reveal-card:nth-child(2) { transition-delay: 0.3s; }
+.reveal.active .reveal-card:nth-child(3) { transition-delay: 0.45s; }

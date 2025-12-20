@@ -39,16 +39,32 @@
   </div>
 </header>
 
-  <!-- NAVEGAÇÃO -->
-  <nav class="navbar" role="navigation" aria-label="Menu principal">
-    <ul>
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#servicos">Serviços</a></li>
-      <li><a href="#agendamento">Agendamento</a></li>
-      <li><a href="#contato">Contato</a></li>
-      <li><a href="#" id="btnAdmin" style="opacity:0.4;">Local do Adm</a></li>
-    </ul>
-  </nav>
+ <nav class="navbar" role="navigation" aria-label="Menu principal">
+
+  <div class="nav-logo">
+    Homem Moderno
+  </div>
+
+  <button id="btnHamburger" class="hamburger" aria-label="Abrir menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+  <!-- Menu -->
+  <ul class="menu-principal" id="menuPrincipal">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#agendamento">Agendamento</a></li>
+    <li><a href="#contato">Contato</a></li>
+    <li class="menu-admin">
+      <a href="#" id="btnAdmin">
+        <i class="fas fa-user-shield"></i> Admin
+      </a>
+    </li>
+  </ul>
+
+</nav>
 
   <!-- CONTEÚDO PRINCIPAL -->
   <main id="conteudo-principal">
@@ -64,6 +80,8 @@
     <section id="painelAdmin" hidden aria-labelledby="titulo-painel">
 
       <h2 id="titulo-painel" class="painel-title">Painel Administrativo</h2>
+
+      <button id="btnFecharPainel" aria-label="Fechar painel">✕</button>
 
       <div class="painel-controles">
 
@@ -94,33 +112,57 @@
     </section>
 
     <!-- SOBRE -->
-    <section id="sobre" aria-labelledby="titulo-sobre">
-      <div class="section-content">
-        <h2 id="titulo-sobre">Sobre Nós</h2>
-        <p>Há mais de 15 anos cuidando de pessoas com estilo, tradição e profissionalismo.</p>
-      </div>
-    </section>
+<section id="sobre" aria-labelledby="titulo-sobre" class="reveal">
+  <div class="section-content reveal-item">
+    <h2 id="titulo-sobre">Sobre Nós</h2>
+    <p>
+
+      <p>
+        A <strong>Barbearia Homem Moderno SN</strong> nasceu com o propósito de
+        unir tradição, estilo e atendimento de alto padrão.
+      </p>
+
+      <p>
+        Há mais de <strong>15 anos</strong>, cuidamos da autoestima e da imagem
+        masculina, oferecendo cortes modernos, barba bem feita e um ambiente
+        pensado para o homem que valoriza qualidade.
+      </p>
+
+      <p>
+        Aqui, cada cliente é atendido com atenção aos detalhes, respeito ao seu
+        estilo e compromisso com a excelência.
+      </p>
+
+      <ul class="sobre-destaques">
+        <li>✔ Profissionais experientes</li>
+        <li>✔ Ambiente moderno e confortável</li>
+        <li>✔ Atendimento personalizado</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
 
     <!-- SERVIÇOS -->
-    <section id="servicos" aria-labelledby="titulo-servicos">
+    <section id="servicos" aria-labelledby="titulo-servicos" class="reveal">
       <div class="section-content">
-        <h2 id="titulo-servicos">Serviços</h2>
+        <h2 id="titulo-servicos" class="reveal-item">Serviços</h2>
 
         <div class="servicos-container">
 
-          <article class="servico">
+          <article class="servico reveal-card">
             <img src="imagens/corte.png" alt="Corte masculino">
             <h3>Corte Masculino</h3>
             <p>Estilo moderno ou clássico, do seu jeito.</p>
           </article>
 
-          <article class="servico">
+          <article class="servico reveal-card">
             <img src="imagens/barba.png" alt="Serviço de barba">
             <h3>Barba</h3>
             <p>Acabamento preciso e alinhado.</p>
           </article>
 
-          <article class="servico">
+          <article class="servico reveal-card">
             <img src="imagens/hidratacao.png" alt="Hidratação capilar">
             <h3>Hidratação</h3>
             <p>Tratamento para força e brilho.</p>
@@ -158,6 +200,7 @@
 
           <label for="data">Data</label>
           <input type="date" id="data" required>
+           <div id="statusDia" class="status-dia" hidden></div>
 
           <label for="hora">Hora</label>
           <select id="hora" required disabled>

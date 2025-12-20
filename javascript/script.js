@@ -13,6 +13,14 @@ document.addEventListener("DOMContentLoaded", function () {
     sessionStorage.setItem("adminAtivo", Date.now());
   }
 
+  const btnFecharPainel = document.getElementById("btnFecharPainel");
+
+btnFecharPainel?.addEventListener("click", () => {
+  sessionStorage.removeItem("adminAtivo");
+  painelSection.style.display = "none";
+});
+
+
   function sessaoValida() {
     const inicio = sessionStorage.getItem("adminAtivo");
     if (!inicio) return false;
@@ -108,6 +116,19 @@ document.addEventListener("DOMContentLoaded", function () {
   const confirmacao = document.getElementById("confirmacao");
   const selectHora = document.getElementById("hora");
 
+const inputData = document.getElementById("data");
+
+if (inputData) {
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+
+  const ano = hoje.getFullYear();
+  const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+  const dia = String(hoje.getDate()).padStart(2, "0");
+
+  inputData.min = `${ano}-${mes}-${dia}`;
+}
+
   const INTERVALO_MINUTOS = 60;
   const HORARIO_ABERTURA_MANHA = "08:00";
   const HORARIO_FECHAMENTO_MANHA = "12:00";
@@ -168,9 +189,32 @@ document.addEventListener("DOMContentLoaded", function () {
     return dados[dia]?.[barbeiro]?.length || 0;
   }
 
+  function diaEstaLotado(dia) {
+  const dados = getAgendamentos();
+
+  if (!dados[dia]) return false;
+
+  return Object.keys(VAGAS_POR_DIA).every(barbeiro => {
+    const ocupadas = dados[dia]?.[barbeiro]?.length || 0;
+    return ocupadas >= (VAGAS_POR_DIA[barbeiro] || 0);
+  });
+}
+
+
   function atualizarHorarios() {
     const barbeiro = document.getElementById("barbeiro").value;
     const dia = document.getElementById("data").value;
+
+    const hoje = new Date();
+hoje.setHours(0, 0, 0, 0);
+
+const dataSelecionada = new Date(dia + "T00:00:00");
+
+if (dataSelecionada < hoje) {
+  alert("Não é possível agendar para uma data passada.");
+  return;
+}
+
 
     selectHora.innerHTML = "";
     if (!barbeiro || !dia) {
@@ -224,12 +268,19 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      const ocupadosHoje = contarVagasOcupadas(barbeiro, dia);
       const limite = VAGAS_POR_DIA[barbeiro] || 0;
-      if (ocupadosHoje >= limite) {
+       const ocupadosHoje = contarVagasOcupadas(barbeiro, dia);
+     if (ocupadosHoje >= limite) {
         alert(`Desculpe — ${barbeiro} atingiu o limite de ${limite} atendimentos para ${dia}.`);
         return;
       }
+
+      // BLOQUEIO DE DIA TOTALMENTE LOTADO (todos os barbeiros)
+if (diaEstaLotado(dia)) {
+  alert("Este dia já está completamente lotado. Escolha outra data.");
+  return;
+}
+
 
       const agendamento = { hora, nome, servico, criadoEm: new Date().toISOString() };
       salvarAgendamentoObjeto(barbeiro, dia, agendamento);
@@ -420,7 +471,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
-
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, s => ({
       '&': '&amp;',
@@ -449,3 +499,61 @@ window.addEventListener("scroll", () => {
 
   hero.style.backgroundPosition = `center ${scrollTop * parallaxSpeed}px`;
 });
+
+// ===============================
+// MENU HAMBÚRGUER
+// ===============================
+const btnHamburger = document.getElementById("btnHamburger");
+const menuPrincipal = document.getElementById("menuPrincipal");
+
+if (btnHamburger && menuPrincipal) {
+
+  document.addEventListener("click", (event) => {
+  const btnHamburger = document.getElementById("btnHamburger");
+  const menuPrincipal = document.getElementById("menuPrincipal");
+
+  // se o menu está aberto e o clique não foi no botão nem dentro do menu
+  if (
+    menuPrincipal.classList.contains("active") &&
+    !menuPrincipal.contains(event.target) &&
+    !btnHamburger.contains(event.target)
+  ) {
+    menuPrincipal.classList.remove("active");
+    btnHamburger.classList.remove("active");
+  }
+});
+
+  btnHamburger.addEventListener("click", () => {
+    menuPrincipal.classList.toggle("active");
+    btnHamburger.classList.toggle("active");
+  });
+
+  // Fecha o menu ao clicar em um link
+  document.querySelectorAll("#menuPrincipal a").forEach(link => {
+    link.addEventListener("click", () => {
+      menuPrincipal.classList.remove("active");
+      btnHamburger.classList.remove("active");
+    });
+  });
+
+}
+
+const reveals = document.querySelectorAll(".reveal");
+
+function revealOnScroll() {
+  const trigger = window.innerHeight * 0.85;
+
+  reveals.forEach(section => {
+    const top = section.getBoundingClientRect().top;
+    const bottom = section.getBoundingClientRect().bottom;
+
+    if (top < trigger && bottom > 0) {
+      section.classList.add("active");
+    } else {
+      section.classList.remove("active");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
